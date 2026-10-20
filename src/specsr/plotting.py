@@ -399,10 +399,18 @@ def plot_residual_maps(
         axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
         cax = fig.add_subplot(gs[0, 3])
 
-        extent = [wl[0], wl[-1], 0, r_lr_hr.shape[0]]
-        ims = [ax.imshow(r, aspect="auto", origin="lower", extent=extent,
-                         cmap=cmap, vmin=vmin, vmax=vmax)
+        # pcolormesh on the true pixel edges, not imshow with an extent: imshow
+        # spaces pixels uniformly, and the grid is logarithmic, so an extent
+        # drew every ridge at the wrong wavelength (H-alpha at z=3 landed at
+        # 3.5 um instead of 2.6) while the tracks below were drawn correctly.
+        mid = np.sqrt(wl[:-1] * wl[1:])
+        wl_edges = np.concatenate([[wl[0] ** 2 / mid[0]], mid, [wl[-1] ** 2 / mid[-1]]])
+        row_edges = np.arange(r_lr_hr.shape[0] + 1)
+        ims = [ax.pcolormesh(wl_edges, row_edges, r, cmap=cmap, vmin=vmin,
+                             vmax=vmax, shading="flat", rasterized=True)
                for ax, r in zip(axes, (r_lr_hr, r_lr_sr, r_sr_hr), strict=True)]
+        for ax in axes:
+            ax.set_xlim(float(wl[0]), float(wl[-1]))
 
         for ax, title in zip(axes, ("LR − HR", "LR − SR", "SR − HR"), strict=True):
             ax.set_title(title)

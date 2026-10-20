@@ -345,10 +345,10 @@ def importances(stage: Stage, rows: list[dict], rng: random.Random) -> list[dict
 #: Row heights, in figure units. One unit is one bar row.
 GAP_BETWEEN_STAGES = 0.8
 
-#: Row pitch in inches: 8.3 pt labels on a 10.1 pt pitch, the leading of
-#: ordinary small print. Set so the figure and its caption fit under the
-#: appendix text on one page.
-ROW_IN = 0.14
+#: Row pitch in inches: 8.3 pt labels on a 12.2 pt pitch. Widened from 0.14 in
+#: (10.1 pt) on 2026-10-20, which read as crowded on the page; the figure and
+#: its caption still fit under the appendix text on one page.
+ROW_IN = 0.17
 
 #: A millimetre of vertical space in row units. Spacing asked for in
 #: millimetres is expressed through this instead of by hand-tuning row offsets,

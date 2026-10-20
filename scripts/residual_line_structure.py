@@ -33,6 +33,11 @@ LINES = {
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("--cache", default=str(REPO / "cache" / "predictions_val.npz"))
+# Is the on-line excess just bright lines carrying larger errors? "error"
+# divides each residual by the reference's own 1-sigma uncertainty at that
+# pixel. (Dividing by the flux level instead is
+# ill-posed: continua near zero blow the off-line windows up.)
+ap.add_argument("--norm", choices=("none", "error"), default="none")
 args = ap.parse_args()
 
 d = np.load(args.cache, allow_pickle=True)
@@ -41,6 +46,9 @@ hr, sr, z = d["flux_high"], d["sr2"], d["z_true"]
 hi_m, hi_s = d["hi_mean"][:, None], d["hi_std"][:, None]
 hr_n, sr_n = (hr - hi_m) / hi_s, (sr - hi_m) / hi_s
 resid = sr_n - hr_n
+if args.norm == "error":
+    err_n = d["flux_high_err"] / hi_s
+    resid = resid / np.where(err_n > 0, err_n, np.nan)
 n = len(z)
 print(f"{n} held-out spectra, wave {wave[0]:.2f}-{wave[-1]:.2f} um\n")
 
@@ -75,9 +83,10 @@ for name, rest in LINES.items():
         peak = np.max(hr_n[i][on]) - cont
         if not np.isfinite(peak) or peak < 3 * np.std(hr_n[i][off]):
             continue
-        on_v.append(np.median(np.abs(resid[i][on])))
-        off_v.append(np.median(np.abs(resid[i][off])))
-        sgn_v.append(np.median(resid[i][on]))
+        r_i = resid[i]
+        on_v.append(np.nanmedian(np.abs(r_i[on])))
+        off_v.append(np.nanmedian(np.abs(r_i[off])))
+        sgn_v.append(np.nanmedian(r_i[on]))
     if len(on_v) < 20:
         print(f"{name:14s} {len(on_v):5d}   (too few detections)")
         continue

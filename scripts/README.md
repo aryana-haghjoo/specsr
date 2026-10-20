@@ -134,6 +134,21 @@ checks the SR peaks land at the right wavelengths — SR2 conditions its line
 branch on the predicted redshift, so a bad redshift yields a crisp doublet in the
 wrong place, which ranking on separation alone would happily select.
 
+## Numbers quoted in the text, not drawn in a figure
+
+Three scripts print measurements the paper states in prose. Each reads the same
+prediction cache as `make_figures.py`.
+
+```bash
+python scripts/residual_line_structure.py              # Section 4.2: |SR2-HR| on vs beside each line
+python scripts/residual_line_structure.py --norm error # the same, in units of the reference's own errors
+python scripts/line_flux_offsets.py                    # Section 4.3: Figure 9 medians, log offsets, |dv| split
+python scripts/nii_halpha_ratio.py                     # Section 4.3: [N II]/H-alpha, the prism's H-alpha excess
+```
+
+The last two refit every line of the line-flux figure and take about ten minutes
+each on a CPU.
+
 ## Watch the absolute constants
 
 Seven hardcoded epsilons inherited from notebook code were tuned for normalised

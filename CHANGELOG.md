@@ -18,13 +18,39 @@ release. Add entries here when a change affects users.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-10-20
+
 ### Fixed
 
+- `plotting.plot_residual_maps` drew the residual maps at the wrong
+  wavelengths. The maps were rendered with `imshow` and a linear extent, which
+  spaces pixels uniformly, but the wavelength grid is logarithmic, so every
+  ridge was displaced while the emission-line tracks drawn over it were
+  correct: H-alpha at z = 3 (2.63 um) appeared at 3.49 um. The maps are now
+  drawn with `pcolormesh` on the true pixel edges. Only the image was affected;
+  the data and every number computed from it are unchanged. A regression test
+  checks where a single bright pixel lands.
 - The evaluation guide said that H-beta and [O III] 5007 merge with 4959 into a
   single feature at prism resolution. That holds only at low redshift. Measured
   on the held-out galaxies, the prism leaves 4959 blended with 5007 in 84% of
   them and H-beta blended with the doublet in 45%, mostly below z = 3. The joint
   fit is unchanged; only the description was wrong.
+
+### Added
+
+- `scripts/residual_line_structure.py --norm error`: the on-line versus
+  off-line residual comparison in units of the reference's own 1-sigma
+  uncertainty, so a bright line's larger noise cannot pass for a deficit.
+- `scripts/line_flux_offsets.py`: the line-flux figure's medians as
+  logarithmic offsets, the share of non-positive fits that a log axis cannot
+  show, and the split by redshift error.
+- `scripts/nii_halpha_ratio.py`: a joint H-alpha + [N II] fit to the grating
+  spectra, giving the [N II] content of the prism's blended H-alpha flux.
+
+### Changed
+
+- `scripts/make_sweep_figure.py` spaces the rows of the hyperparameter figure
+  further apart (0.17 in, from 0.14 in).
 
 ## [1.2.0] - 2026-10-06
 
