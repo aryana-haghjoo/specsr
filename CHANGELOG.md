@@ -18,6 +18,18 @@ release. Add entries here when a change affects users.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-11-30
+
+### Added
+
+- Each panel box of the line-flux comparison figure
+  (`plotting.plot_line_flux_comparison`, `make_figures.py --only line_flux`)
+  now also prints the median log offset, in dex, over the plotted points, and
+  the per-line statistics it returns carry it as `median_log_offset`. The
+  median ratio printed above it also counts fits with zero or negative
+  amplitude, which a logarithmic axis cannot show, so the two differ by exactly
+  those fits. No other output changes.
+
 ## [1.2.1] - 2026-10-20
 
 ### Fixed

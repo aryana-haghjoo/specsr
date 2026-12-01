@@ -49,8 +49,12 @@ On the held-out set the low-resolution input already recovers the total flux of
 strong lines (median ratio to the reference 0.91–1.09 for Hβ, [O III] and Hα,
 with 2–11% of lines off by more than a factor of two). The super-resolved
 fluxes are lower and more scattered (median 0.72–0.87, 24–30% off by more than
-a factor of two). Use the low-resolution spectrum, not the reconstruction, when
-what you need is the total flux of a line.
+a factor of two). Each panel of the figure also prints the median log offset
+over the plotted points (−0.03 to −0.11 dex for the reconstruction). It implies
+less flux loss than the median ratio does, because fits with zero or negative
+amplitude count toward the ratio but cannot be drawn on the logarithmic axes.
+Use the low-resolution spectrum, not the reconstruction, when what you need is
+the total flux of a line.
 
 **`line-snr`** — Compares emission-line signal-to-noise between the
 low-resolution input and the super-resolved output, and reports the fraction of

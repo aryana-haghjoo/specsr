@@ -866,8 +866,16 @@ def plot_line_flux_comparison(
                     rec["n_below_axis_sr2"] = int(below.sum())
                 stats[label][name] = rec
 
+                # Median log offset over the points with positive flux: the ones
+                # drawn (including those pinned to the floor). The median ratio
+                # above also counts the non-positive fits, which a log axis
+                # cannot show, so the two differ by exactly those.
+                med_log = (float(np.median(np.log10(ratio[ratio > 0])))
+                           if (ratio > 0).any() else np.nan)
+                rec["median_log_offset"] = med_log
                 box = (f"n = {good.sum()}\n"
                        + r"median = " + f"{np.median(ratio):.2f}\n"
+                       + r"median log = " + f"${med_log:+.2f}$ dex\n"
                        + r"$\Sigma$" + label + r"/$\Sigma$HR = " + f"{total:.2f}\n"
                        # Named, not defined, in the box: the factor-of-two
                        # threshold is spelled out in the caption, as the
